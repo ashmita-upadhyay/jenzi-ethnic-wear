@@ -24,3 +24,63 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.footer-fabric {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  margin-top: -5px;
+  background: transparent;
+}
+
+.fabric-wave {
+  position: absolute;
+  width: 110%;
+  height: 100%;
+  left: -5%;
+  bottom: 0;
+  transform-origin: center bottom;
+}
+
+.wave-one {
+  animation: chunniFlow 9s ease-in-out infinite alternate;
+}
+
+.wave-two {
+  animation: chunniFlowReverse 11s ease-in-out infinite alternate;
+}
+
+.wave-three {
+  animation: chunniFlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes chunniFlow {
+  0% {
+    transform: translateX(-2%) translateY(8px) skewY(1deg);
+  }
+
+  50% {
+    transform: translateX(1%) translateY(-12px) skewY(-1deg);
+  }
+
+  100% {
+    transform: translateX(3%) translateY(5px) skewY(1deg);
+  }
+}
+
+@keyframes chunniFlowReverse {
+  0% {
+    transform: translateX(2%) translateY(-8px) skewY(-1deg);
+  }
+
+  100% {
+    transform: translateX(-3%) translateY(10px) skewY(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabric-wave {
+    animation: none;
+  }
+}
