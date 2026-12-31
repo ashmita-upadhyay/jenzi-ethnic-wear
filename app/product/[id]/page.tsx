@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -12,11 +11,8 @@ import {
   ShieldCheck,
   RotateCcw,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Minus,
   Plus,
-  ArrowLeft,
 } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
@@ -139,7 +135,7 @@ const PRODUCTS = [
 
 const sizes = ["S", "M", "L", "XL", "XXL"];
 
-export default function ProductDetailsPage() {
+function ProductDetailsContent() {
   const params = useParams<{ id: string }>();
   const productId = String(params.id);
 
@@ -264,7 +260,6 @@ export default function ProductDetailsPage() {
 
   return (
     <main className="min-h-screen bg-white text-[#2C181C]">
-
       {/* Breadcrumb */}
       <div className="mx-auto max-w-[1400px] px-5 py-5 text-xs text-[#8B786C] md:px-10">
         <Link href="/" className="hover:text-[#6E1730]">Home</Link>
@@ -276,7 +271,6 @@ export default function ProductDetailsPage() {
 
       {/* Product Main Section */}
       <section className="mx-auto grid max-w-[1400px] gap-8 px-5 pb-16 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-10">
-
         {/* LEFT: Product Gallery */}
         <div>
           <div className="relative overflow-hidden bg-[#FAF6F1]">
@@ -316,7 +310,6 @@ export default function ProductDetailsPage() {
 
         {/* RIGHT: Product Information */}
         <div className="py-2 md:py-5">
-
           <p className="text-sm font-bold tracking-wide text-[#806C60]">
             {product.brand}
           </p>
@@ -537,7 +530,20 @@ export default function ProductDetailsPage() {
           </p>
         </div>
       </section>
-
     </main>
+  );
+}
+
+export default function ProductDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[70vh] items-center justify-center bg-[#FAF6F1]">
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#6E1730] border-t-transparent" />
+        </div>
+      }
+    >
+      <ProductDetailsContent />
+    </Suspense>
   );
 }
